@@ -6,3 +6,4 @@ Pemrograman PHP/tugas_2/booksales-api/
 **/node_modules/
 .env
 "@ | Out-File -Encoding utf8 .gitignore
+React JS/
