@@ -1,0 +1,8 @@
+@"
+.vscode/
+bnsp_web/
+Pemrograman PHP/tugas_2/booksales-api/
+**/vendor/
+**/node_modules/
+.env
+"@ | Out-File -Encoding utf8 .gitignore
