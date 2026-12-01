@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" fill="none">
+  <!-- Monogram Symbol N (Dark Canvas) -->
+  <g transform="translate(10, 8) scale(0.64)">
+    <rect width="100" height="100" rx="18" fill="#202225" stroke="#393B3E" stroke-width="2"/>
+    <!-- Top Gold Pages -->
+    <path d="M48 24C53 19 59 17.5 72 18.5L70 22C60 21 55 23 50 27L48 24Z" fill="#D0AA6D" />
+    <path d="M50 28C55 23 62 21.5 75 22.5L73 26C62 25 57 27 52 31L50 28Z" fill="#C39A5B" />
+    <!-- Center Ribbon -->
+    <path d="M47.5 28H54.5V48L51 45.5L47.5 48V28Z" fill="#C39A5B" />
+    <!-- 'N' Glyph (Crisp Light Ivory in Dark Canvas for contrast) -->
+    <path d="M35 18C35 18 38 21 39 25V46C38 47 35 48 35 48V18Z" fill="#C39A5B" opacity="0.35"/>
+    <path d="M39 17.5C39 17.5 43.5 22 44 27V49C42.5 49 39 47 39 47V17.5Z" fill="#F1EEE8" />
+    <path d="M39.5 17.5L58 45.5C56.5 47 54.5 47.5 52.5 47.5C45.5 37 40.5 27 39 20L39.5 17.5Z" fill="#F1EEE8" />
+    <path d="M58 25C58 22 62 20.5 66 20.5V45C63.5 44 58 41 58 37V25Z" fill="#F1EEE8" />
+  </g>
+
+  <!-- Typography: NARASI & Descriptor in Dark Mode -->
+  <text x="86" y="44" font-family="'Playfair Display', Georgia, serif" font-size="28" font-weight="700" letter-spacing="3" fill="#F1EEE8">NARASI</text>
+  <line x1="86" y1="56" x2="104" y2="56" stroke="#C39A5B" stroke-width="1.5"/>
+  <text x="110" y="59" font-family="'Inter', sans-serif" font-size="9" font-weight="600" letter-spacing="2.5" fill="#AAA59B">BOOKS &amp; STORIES</text>
+  <line x1="228" y1="56" x2="246" y2="56" stroke="#C39A5B" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Rounded Background Container -->
+  <rect width="64" height="64" rx="14" fill="#202321"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#B58A4A" stroke-width="1.5" stroke-opacity="0.4"/>
+
+  <!-- Top Antique Gold Book Pages -->
+  <path d="M31 16C34 13 38 12 46 12.5L44.5 15C38 14.5 35 15.5 32 18L31 16Z" fill="#D0AA6D"/>
+  <path d="M32 19C35 16 40 15 48 15.5L46.5 18C40 17.5 37 18.5 33.5 21L32 19Z" fill="#B58A4A"/>
+
+  <!-- Center Antique Gold Bookmark Ribbon with V-Notch -->
+  <path d="M30 19H35V33L32.5 31.2L30 33V19Z" fill="#B58A4A"/>
+
+  <!-- Left Page Column of Monogram N -->
+  <path d="M22 17C22 17 24 18.5 25 22V36C24 36.5 22 37 22 37V17Z" fill="#B58A4A" opacity="0.3"/>
+  <path d="M25 16.5C25 16.5 28 20 28.5 23V38C27.5 38 25 37 25 37V16.5Z" fill="#FDFBF7"/>
+
+  <!-- Diagonal Folded Stroke of Monogram N -->
+  <path d="M25.5 16.5L37.5 34C36.5 35 34.5 35.5 33 35.5C29 29 26 22 25 18L25.5 16.5Z" fill="#FDFBF7"/>
+
+  <!-- Right Arch of Monogram N -->
+  <path d="M38 22.5C38 20.5 40.5 19.5 43 19.5V36C41 35 38 33 38 30.5V22.5Z" fill="#FDFBF7"/>
+
+  <!-- Base Accent Dot -->
+  <circle cx="32.5" cy="46" r="2" fill="#B58A4A"/>
+</svg>
