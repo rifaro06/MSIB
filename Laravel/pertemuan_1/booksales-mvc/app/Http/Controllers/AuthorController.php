@@ -14,7 +14,7 @@ class AuthorController extends Controller
     {
         $authors = Author::all();
 
-        return view('authors.index', [
+        return view('authors', [
             'authors' => $authors,
         ]);
     }

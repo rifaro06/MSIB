@@ -14,7 +14,7 @@ class GenreController extends Controller
     {
         $genres = Genre::all();
 
-        return view('genres.index', [
+        return view('genres', [
             'genres' => $genres,
         ]);
     }

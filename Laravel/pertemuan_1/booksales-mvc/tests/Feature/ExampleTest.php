@@ -22,7 +22,7 @@ class ExampleTest extends TestCase
 
         $response = $this->get('/genres');
         $response->assertStatus(200);
-        $response->assertSee('Daftar Genre Buku');
+        $response->assertSee('Ini adalah halaman Genre dari buku');
 
         foreach ($genres as $genre) {
             $response->assertSee($genre['name']);
@@ -36,7 +36,7 @@ class ExampleTest extends TestCase
 
         $response = $this->get('/authors');
         $response->assertStatus(200);
-        $response->assertSee('Daftar Author / Penulis');
+        $response->assertSee('Ini adalah halaman Author dari buku');
 
         foreach ($authors as $author) {
             $response->assertSee($author['name']);
