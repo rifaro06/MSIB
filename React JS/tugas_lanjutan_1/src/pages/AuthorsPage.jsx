@@ -114,11 +114,11 @@ export default function AuthorsPage() {
         <table className="table lumina-table table-hover align-middle">
           <thead>
             <tr>
-              <th style={{ width: '56px' }}>No</th>
-              <th style={{ minWidth: '220px' }}>Author</th>
-              <th style={{ minWidth: '180px' }}>Keahlian</th>
+              <th style={{ width: '48px' }}>No</th>
+              <th style={{ minWidth: '190px' }}>Author</th>
+              <th style={{ minWidth: '150px' }}>Keahlian</th>
               <th>Negara</th>
-              <th style={{ minWidth: '250px' }}>Biografi Singkat</th>
+              <th style={{ minWidth: '200px' }}>Biografi Singkat</th>
               <th className="text-center">Buku Terbit</th>
               <th>Terdaftar</th>
             </tr>

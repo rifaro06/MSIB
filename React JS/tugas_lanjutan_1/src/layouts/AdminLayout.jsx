@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import AdminSidebar from '../components/AdminSidebar';
 import AdminHeader from '../components/AdminHeader';
 import FeedbackAlert from '../components/FeedbackAlert';
@@ -28,6 +28,9 @@ export default function AdminLayout() {
   const [isAuthorModalOpen, setIsAuthorModalOpen] = useState(false);
   const [feedback, setFeedback] = useState(null);
 
+  const { pathname } = useLocation();
+  const activeFeedback = feedback && feedback.pathname === pathname ? feedback : null;
+
   const handleCreateGenre = (newGenre) => {
     const duplicate = genres.some(
       (item) =>
@@ -38,6 +41,7 @@ export default function AdminLayout() {
     if (duplicate) {
       const errorMsg = `Genre "${newGenre.name}" atau slug "${newGenre.slug}" sudah terdaftar.`;
       setFeedback({
+        pathname,
         type: 'error',
         title: 'Gagal Menambahkan Genre',
         message: errorMsg,
@@ -49,6 +53,7 @@ export default function AdminLayout() {
     const storageResult = saveToStorage(STORAGE_KEYS.GENRES, updatedGenres);
     if (!storageResult.ok) {
       setFeedback({
+        pathname,
         type: 'error',
         title: 'Gagal Menyimpan Genre',
         message: storageResult.error,
@@ -58,6 +63,7 @@ export default function AdminLayout() {
 
     setGenres(updatedGenres);
     setFeedback({
+      pathname,
       type: 'success',
       title: 'Genre Berhasil Ditambahkan',
       message: `Genre "${newGenre.name}" (${newGenre.slug}) berhasil ditambahkan ke daftar.`,
@@ -73,6 +79,7 @@ export default function AdminLayout() {
     if (duplicate) {
       const errorMsg = `Author dengan email "${newAuthor.email}" sudah terdaftar.`;
       setFeedback({
+        pathname,
         type: 'error',
         title: 'Gagal Menambahkan Author',
         message: errorMsg,
@@ -84,6 +91,7 @@ export default function AdminLayout() {
     const storageResult = saveToStorage(STORAGE_KEYS.AUTHORS, updatedAuthors);
     if (!storageResult.ok) {
       setFeedback({
+        pathname,
         type: 'error',
         title: 'Gagal Menyimpan Author',
         message: storageResult.error,
@@ -93,6 +101,7 @@ export default function AdminLayout() {
 
     setAuthors(updatedAuthors);
     setFeedback({
+      pathname,
       type: 'success',
       title: 'Author Berhasil Ditambahkan',
       message: `Author "${newAuthor.name}" (${newAuthor.email}) berhasil ditambahkan ke daftar.`,
@@ -113,7 +122,7 @@ export default function AdminLayout() {
       />
 
       {/* Area Konten Utama */}
-      <div className="flex-grow-1 d-flex flex-column min-w-0">
+      <div className="admin-content-area flex-grow-1 d-flex flex-column min-w-0">
         <AdminHeader
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
           onOpenGenreModal={() => setIsGenreModalOpen(true)}
@@ -122,7 +131,7 @@ export default function AdminLayout() {
 
         <main className="flex-grow-1 p-3 p-md-4">
           <div className="container-fluid px-0" style={{ maxWidth: '1320px' }}>
-            <FeedbackAlert feedback={feedback} onDismiss={() => setFeedback(null)} />
+            <FeedbackAlert feedback={activeFeedback} onDismiss={() => setFeedback(null)} />
 
             <Outlet
               context={{

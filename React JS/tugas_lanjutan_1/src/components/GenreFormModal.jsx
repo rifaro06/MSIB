@@ -62,8 +62,12 @@ export default function GenreFormModal({
       name: value,
       slug: isSlugEdited ? prev.slug : generateSlug(value),
     }));
-    if (errors.name) {
-      setErrors((prev) => ({ ...prev, name: undefined }));
+    if (errors.name || (!isSlugEdited && errors.slug)) {
+      setErrors((prev) => ({
+        ...prev,
+        name: undefined,
+        slug: !isSlugEdited ? undefined : prev.slug,
+      }));
     }
     setModalFeedback(null);
   };
