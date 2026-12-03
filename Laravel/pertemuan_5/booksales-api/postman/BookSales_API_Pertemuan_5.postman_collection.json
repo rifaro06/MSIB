@@ -1,0 +1,267 @@
+{
+  "info": {
+    "_postman_id": "f5a9c3b2-7d4e-4c8f-b223-202612030501",
+    "name": "BookSales API - Pertemuan 5",
+    "description": "Koleksi pengujian CRUD lengkap (index, store, show, update, destroy, validasi 422, not found 404) untuk Genre dan Author (Laravel Pertemuan 5).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Genre",
+      "item": [
+        {
+          "name": "1. GET All Genres",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/genres", "host": ["{{baseUrl}}"], "path": ["api", "genres"] }
+          }
+        },
+        {
+          "name": "2. POST Create Genre",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Keamanan Aplikasi Web\",\n  \"description\": \"Pembahasan OWASP Top 10, autentikasi aman, dan validasi API.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/genres", "host": ["{{baseUrl}}"], "path": ["api", "genres"] }
+          }
+        },
+        {
+          "name": "3. GET Genre Detail (ID 6)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/genres/6", "host": ["{{baseUrl}}"], "path": ["api", "genres", "6"] }
+          }
+        },
+        {
+          "name": "4. PUT Update Genre (ID 6)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Keamanan API & Cloud\",\n  \"description\": \"Materi pembaruan keamanan REST API modern dan arsitektur cloud.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/genres/6", "host": ["{{baseUrl}}"], "path": ["api", "genres", "6"] }
+          }
+        },
+        {
+          "name": "5. DELETE Genre (ID 6)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/genres/6", "host": ["{{baseUrl}}"], "path": ["api", "genres", "6"] }
+          }
+        },
+        {
+          "name": "6. GET Genre Not Found (ID 999)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/genres/999", "host": ["{{baseUrl}}"], "path": ["api", "genres", "999"] }
+          }
+        },
+        {
+          "name": "7. PUT Genre Not Found (ID 999)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Data Tidak Ada\",\n  \"description\": \"Pengujian endpoint update dengan ID tidak ditemukan.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/genres/999", "host": ["{{baseUrl}}"], "path": ["api", "genres", "999"] }
+          }
+        },
+        {
+          "name": "8. DELETE Genre Not Found (ID 999)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/genres/999", "host": ["{{baseUrl}}"], "path": ["api", "genres", "999"] }
+          }
+        },
+        {
+          "name": "9. POST Genre Invalid Input (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/genres", "host": ["{{baseUrl}}"], "path": ["api", "genres"] }
+          }
+        },
+        {
+          "name": "10. PUT Genre Invalid Input (ID 1 - 422)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/genres/1", "host": ["{{baseUrl}}"], "path": ["api", "genres", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Author",
+      "item": [
+        {
+          "name": "1. GET All Authors",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/authors", "host": ["{{baseUrl}}"], "path": ["api", "authors"] }
+          }
+        },
+        {
+          "name": "2. POST Create Author",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fajar Ramadhan\",\n  \"description\": \"Penulis buku keamanan API, microservices, dan pengujian backend.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/authors", "host": ["{{baseUrl}}"], "path": ["api", "authors"] }
+          }
+        },
+        {
+          "name": "3. GET Author Detail (ID 6)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/authors/6", "host": ["{{baseUrl}}"], "path": ["api", "authors", "6"] }
+          }
+        },
+        {
+          "name": "4. PUT Update Author (ID 6)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fajar Ramadhan S.Kom\",\n  \"description\": \"Praktisi rekayasa backend dan keamanan layanan web Laravel.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/authors/6", "host": ["{{baseUrl}}"], "path": ["api", "authors", "6"] }
+          }
+        },
+        {
+          "name": "5. DELETE Author (ID 6)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/authors/6", "host": ["{{baseUrl}}"], "path": ["api", "authors", "6"] }
+          }
+        },
+        {
+          "name": "6. GET Author Not Found (ID 999)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/authors/999", "host": ["{{baseUrl}}"], "path": ["api", "authors", "999"] }
+          }
+        },
+        {
+          "name": "7. PUT Author Not Found (ID 999)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Data Tidak Ada\",\n  \"description\": \"Pengujian endpoint update dengan ID tidak ditemukan.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/authors/999", "host": ["{{baseUrl}}"], "path": ["api", "authors", "999"] }
+          }
+        },
+        {
+          "name": "8. DELETE Author Not Found (ID 999)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/authors/999", "host": ["{{baseUrl}}"], "path": ["api", "authors", "999"] }
+          }
+        },
+        {
+          "name": "9. POST Author Invalid Input (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/authors", "host": ["{{baseUrl}}"], "path": ["api", "authors"] }
+          }
+        },
+        {
+          "name": "10. PUT Author Invalid Input (ID 1 - 422)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/authors/1", "host": ["{{baseUrl}}"], "path": ["api", "authors", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
