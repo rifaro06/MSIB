@@ -1,0 +1,31 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\GenreController;
+use App\Http\Controllers\TransactionController;
+use Illuminate\Support\Facades\Route;
+
+// Endpoint autentikasi Sanctum
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+
+// Endpoint publik (tanpa autentikasi): Read All & Show
+Route::apiResource('genres', GenreController::class)->only(['index', 'show']);
+Route::apiResource('authors', AuthorController::class)->only(['index', 'show']);
+Route::apiResource('books', BookController::class)->only(['index', 'show']);
+
+// Endpoint khusus Admin
+Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
+    Route::apiResource('genres', GenreController::class)->except(['index', 'show']);
+    Route::apiResource('authors', AuthorController::class)->except(['index', 'show']);
+    Route::apiResource('books', BookController::class)->except(['index', 'show']);
+    Route::apiResource('transactions', TransactionController::class)->only(['index', 'destroy']);
+});
+
+// Endpoint khusus Customer
+Route::middleware(['auth:sanctum', 'role:customer'])->group(function () {
+    Route::apiResource('transactions', TransactionController::class)->only(['store', 'show', 'update']);
+});

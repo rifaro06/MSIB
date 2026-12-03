@@ -1,0 +1,20 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Menjalankan seeder User, Genre, dan Author.
+     */
+    public function run(): void
+    {
+        $this->call([
+            UserSeeder::class,
+            GenreSeeder::class,
+            AuthorSeeder::class,
+        ]);
+    }
+}
